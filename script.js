@@ -1,0 +1,558 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // Seamless Hero Transition & Text Deployment Logic
+    const introLogo = document.getElementById('intro-logo');
+    const finalLogo = document.getElementById('final-hero-logo');
+    const loaderBg = document.querySelector('.loader-bg');
+    const loaderBar = document.querySelector('.loader-bar-container');
+    const loaderOverlay = document.getElementById('loader-overlay');
+
+    // Target Hero Text Elements
+    const heroTextContainer = document.querySelector('.hero-text');
+    const heroElements = [
+        document.querySelector('.logo-container'), // Navbar Logo Text
+        heroTextContainer.querySelector('.hero-title'),
+        heroTextContainer.querySelector('.hero-slogan'),
+        heroTextContainer.querySelector('.hero-subtitle'),
+        heroTextContainer.querySelector('.hero-btns')
+    ];
+
+    // Ensure Container is visible (logic handles children)
+    if (heroTextContainer) {
+        heroTextContainer.style.opacity = '1';
+        heroTextContainer.style.transform = 'none';
+    }
+
+    // Pre-calculate and setup elements
+    // We want them to emerge from the FINAL LOGO position
+    if (finalLogo && heroElements.length > 0) {
+        const finalLogoRect = finalLogo.getBoundingClientRect();
+        const finalLogoCenterX = finalLogoRect.left + finalLogoRect.width / 2;
+        const finalLogoCenterY = finalLogoRect.top + finalLogoRect.height / 2;
+
+        heroElements.forEach(el => {
+            if (!el) return;
+            // Get element's natural final position
+            const rect = el.getBoundingClientRect();
+            const elCenterX = rect.left + rect.width / 2;
+            const elCenterY = rect.top + rect.height / 2;
+
+            // Vector from Element -> Logo (This is the shift needed to put Element BEHIND Logo)
+            const shiftX = finalLogoCenterX - elCenterX;
+            const shiftY = finalLogoCenterY - elCenterY;
+
+            // Apply Key styles
+            el.style.transition = 'none';
+            el.style.transform = `translate(${shiftX}px, ${shiftY}px) scale(0.2)`; // Smaller start for 'deep' feel
+            el.style.opacity = '0';
+        });
+    }
+
+    setTimeout(() => {
+        if (introLogo && finalLogo) {
+            // --- Phase 1: Logo Move ---
+            const startRect = introLogo.getBoundingClientRect();
+            const endRect = finalLogo.getBoundingClientRect();
+            const logoMoveX = endRect.left - startRect.left;
+            const logoMoveY = endRect.top - startRect.top;
+
+            // Fade Loader BG
+            loaderBg.style.opacity = '0';
+            loaderBar.style.opacity = '0';
+
+            // Animate Logo
+            introLogo.style.transform = `translate(${logoMoveX}px, ${logoMoveY}px)`;
+
+            // --- Phase 2: Text Deploy (Once Logo Arrives) ---
+            setTimeout(() => {
+                // Swap Logos immediately as we are "there"
+                finalLogo.style.opacity = '1';
+                introLogo.style.opacity = '0';
+                setTimeout(() => {
+                    loaderOverlay.style.display = 'none';
+                }, 100);
+
+                // Reveal Text Elements Staggered
+                let maxDelay = 0;
+                heroElements.forEach((el, index) => {
+                    if (!el) return;
+
+                    // Ultra-slow, majestic movement
+                    el.style.transition = 'all 2.5s cubic-bezier(0.25, 1, 0.5, 1)';
+
+                    const delay = index * 200;
+                    if (delay > maxDelay) maxDelay = delay;
+
+                    setTimeout(() => {
+                        el.style.transform = 'translate(0, 0) scale(1)';
+                        el.style.opacity = '1';
+                    }, delay);
+                });
+
+            }, 600); // Wait for flight (even earlier overlap)
+        }
+    }, 2000);
+
+    // Initialize AOS (Animate On Scroll)
+    AOS.init({
+        once: true,
+        offset: 100,
+        duration: 800,
+        easing: 'ease-out-cubic',
+    });
+
+
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('mobile-menu');
+    const navMenu = document.querySelector('.nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        menuToggle.classList.toggle('spinning');
+    });
+
+    // Close menu when link is clicked
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+        });
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        // Dynamic Background Switching
+        const sections = document.querySelectorAll('section');
+        const fixedBg = document.getElementById('dynamic-bg');
+
+        /* 
+           Simple concept: 
+           Hero -> Hero Image
+           Services -> darker abstract
+           Contact -> solid dark
+           
+           We can simulate this by changing gradients or images if we had multiple.
+           For now, we will toggle classes/filters to change the vibe.
+        */
+
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        // Apply effects based on section
+        if (current === 'services' || current === 'products') {
+            fixedBg.style.filter = 'brightness(0.3) blur(2px) hue-rotate(45deg)'; // Shift color for variety
+            fixedBg.style.transform = 'scale(1.1)'; // Slow zoom effect
+        } else if (current === 'clients') {
+            fixedBg.style.filter = 'brightness(0.2) hue-rotate(90deg)';
+        } else {
+            // Default Hero state
+            fixedBg.style.filter = 'brightness(0.6) blur(0px) hue-rotate(0deg)';
+            fixedBg.style.transform = 'scale(1)';
+        }
+    });
+    // --- Language Translation Logic ---
+    const translations = {
+        ar: {
+            nav_home: "الرئيسية",
+            nav_products: "منتجاتنا",
+            nav_about: "عن المصنع",
+            nav_features: "مميزاتنا",
+            nav_contact: "تواصل معنا",
+            hero_title: `شركاء النجاح <br> <span class="gradient-text">لعلامتك التجارية</span>`,
+            hero_slogan: "اطبع شنطتك .. تزيد شهرتك",
+            hero_desc: "نقدم أفخم حلول التغليف والطباعة بأحدث التكنولوجيا لتعزيز علامتك التجارية، مع جودة عالمية وتصاميم مبتكرة.",
+            hero_cta: "تصفح منتجاتنا",
+            products_title: "منتجاتنا المميزة",
+            prod_1_title: "شنط بلاستيك مطبوعة (هاي / نايلون)",
+            prod_1_desc: "شنط بلاستيك هاي ونايلون فائقة الجودة. نقدم خدمات طباعة شنط بأعلى دقة لتبرز علامتك التجارية.",
+            prod_2_title: "شنط وأكياس فاكيوم",
+            prod_2_desc: "حلول تغليف متطورة (شنط فاكيوم) لحفظ الأطعمة طازجة لأطول فترة ممكنة.",
+            prod_3_title: "رولات صناعية",
+            prod_3_desc: "خامات بيور ومعالجة لتناسب خطوط الإنتاج والمصانع الكبرى.",
+            prod_4_title: "شنط قماش مطبوعة",
+            prod_4_desc: "شنط قماش فاخرة (Non-woven) مطبوعة بهوية علامتك التجارية.",
+            about_title: "من نحن؟",
+            about_p1_start: "نحن",
+            about_p1_end: "، الصرح الصناعي الرائد في عالم التغليف. نمتلك أحدث خطوط الإنتاج العالمية لضمان جودة لا تقبل المنافسة.",
+            about_point_1: "خبرة تمتد لسنوات",
+            about_point_2: "تكنولوجيا ألمانية",
+            about_point_3: "توزيع لكافة المحافظات",
+            about_point_4: "خامات صديقة للبيئة",
+            about_point_5: "احبار عالية الجودة",
+            about_point_6: "متوفر تقنية Antifreeze",
+            about_point_7: "صالحة للمواد الغذائية",
+            features_title: "لماذا MS GROUP؟",
+            feat_shipping: "شحن مجاني (+500kg)",
+            feat_design: "تصميم هوية مجاني",
+            feat_time: "التزام تام بالمواعيد",
+            feat_quality: "جودة خامات ممتازة",
+            clients_title: "بعض عملائنا",
+            footer_sales: "المبيعات",
+            footer_support: "الشكاوي",
+            footer_address: "باسوس، الطريق الدائري"
+        },
+        en: {
+            nav_home: "Home",
+            nav_products: "Products",
+            nav_about: "About Us",
+            nav_features: "Features",
+            nav_contact: "Contact Us",
+            hero_title: `SUCCESS PARTNERS <br> <span class="gradient-text">FOR YOUR BRAND</span>`,
+            hero_slogan: "Print your bag.. Boost your fame",
+            hero_desc: "We provide premium packaging and printing solutions with the latest technology to enhance your brand, with world-class quality and innovative designs.",
+            hero_cta: "Browse Products",
+            products_title: "Our Premium Products",
+            prod_1_title: "Printed Plastic Bags (Hi / Nylon)",
+            prod_1_desc: "Premium quality Hi and Nylon plastic bags printed with high precision, with external handle detailing.",
+            prod_2_title: "Vacuum Bags",
+            prod_2_desc: "Advanced packaging solutions to keep food fresh for the longest possible time.",
+            prod_3_title: "Industrial Rolls",
+            prod_3_desc: "Pure and treated materials to suit major production lines and factories.",
+            prod_4_title: "Printed Fabric Bags",
+            prod_4_desc: "Luxury (Non-woven) fabric bags printed with your brand identity.",
+            about_title: "Who Are We?",
+            about_p1_start: "We are",
+            about_p1_end: ", the leading industrial monument in the world of packaging. We own the latest international production lines to ensure unbeatable quality.",
+            about_point_1: "Years of Experience",
+            about_point_2: "German Technology",
+            about_point_3: "Nationwide Distribution",
+            about_point_4: "Eco-Friendly Materials",
+            about_point_5: "High-Quality Inks",
+            about_point_6: "Antifreeze Technology Available",
+            about_point_7: "Food-Safe Materials",
+            features_title: "Why MS GROUP?",
+            feat_shipping: "Free Shipping (+500kg)",
+            feat_design: "Free Identity Design",
+            feat_time: "Punctuality Commitment",
+            feat_quality: "Premium Quality Materials",
+            clients_title: "Some of Our Clients",
+            footer_sales: "Sales",
+            footer_support: "Complaints",
+            footer_address: "Basos, Ring Road"
+        }
+    };
+
+    const langToggleBtn = document.getElementById('lang-toggle');
+    const langTextSpan = document.getElementById('lang-text');
+
+    // Check saved language or default to Arabic
+    let currentLang = localStorage.getItem('ms_lang') || 'ar';
+    updateLanguage(currentLang);
+
+    if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('ms_lang', currentLang);
+            updateLanguage(currentLang);
+        });
+    }
+
+    function updateLanguage(lang) {
+        const doc = document.documentElement;
+
+        // Update Attributes
+        doc.setAttribute('lang', lang);
+        doc.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+        // Update Text Content
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+            const key = element.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) {
+                element.innerHTML = translations[lang][key];
+            }
+        });
+
+        // Update Button Text
+        if (langTextSpan) {
+            langTextSpan.textContent = lang === 'ar' ? 'English' : 'العربية';
+            langTextSpan.style.fontFamily = lang === 'ar' ? "'Cairo', sans-serif" : "'Cairo', sans-serif";
+        }
+    }
+    // --- Interactive Mouse Parallax for Hero ---
+    const heroSection = document.getElementById('hero');
+    const heroVisual = document.querySelector('.hero-visual');
+
+    if (heroSection && heroVisual) {
+        heroSection.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            const { innerWidth, innerHeight } = window;
+
+            // Calculate percentage from center (-1 to 1)
+            const x = (clientX / innerWidth - 0.5) * 2;
+            const y = (clientY / innerHeight - 0.5) * 2;
+
+            // Apply different intensities
+            const moveX = x * 20; // 20px max movement
+            const moveY = y * 20;
+
+            // Apply to the visual wrapper (adds to existing 3D float)
+            heroVisual.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // Reset on leave
+        heroSection.addEventListener('mouseleave', () => {
+            heroVisual.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) translate(0, 0)';
+            heroVisual.style.transition = 'transform 0.5s ease-out';
+        });
+
+        heroSection.addEventListener('mouseenter', () => {
+            heroVisual.style.transition = 'transform 0.1s ease-out';
+        });
+    }
+
+    // --- Product Modal Logic ---
+    const modal = document.getElementById('product-modal');
+    const modalCloseBtn = document.querySelector('.modal-close');
+    const modalOverlay = document.querySelector('.modal-overlay');
+
+    // Elements to populate
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+
+    // Gallery Elements
+    const prevBtn = document.querySelector('.modal-nav.prev');
+    const nextBtn = document.querySelector('.modal-nav.next');
+    const dotsContainer = document.querySelector('.modal-dots');
+
+    // Product Gallery Data
+    const productGalleries = {
+        'vacuum': [
+            'assets/فاكيوم.jpeg',
+            'assets/فاكيوم (2).jpeg'
+        ],
+        'nylon': [
+            'assets/نايلون.jpeg',
+            'assets/نايلون (2).jpeg',
+            'assets/نايلون (3).jpeg'
+        ],
+        'lamination': [
+            'assets/الامنيشن.jpeg',
+            'assets/الامنيشن (2).jpeg',
+            'assets/الامنيشن (3).jpeg'
+        ],
+        'fabric': [
+            'assets/قماش.jpeg'
+        ]
+    };
+
+    let currentImages = [];
+    let currentImageIndex = 0;
+
+    function showImage(index) {
+        if (currentImages.length === 0) return;
+
+        // Wrap around
+        if (index < 0) index = currentImages.length - 1;
+        if (index >= currentImages.length) index = 0;
+
+        currentImageIndex = index;
+
+        // Update Image
+        modalImg.style.opacity = '0';
+        setTimeout(() => {
+            modalImg.src = currentImages[currentImageIndex];
+            modalImg.onload = () => { modalImg.style.opacity = '1'; };
+        }, 200);
+
+        // Update Dots
+        const dots = document.querySelectorAll('.modal-dot');
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentImageIndex);
+        });
+
+        // Update Counter
+        const counter = document.getElementById('modal-counter');
+        if (counter) {
+            counter.innerText = `${currentImageIndex + 1} / ${currentImages.length}`;
+        }
+    }
+
+    // Open Modal
+    document.querySelectorAll('.card-3d').forEach(card => {
+        card.addEventListener('click', () => {
+            const img = card.querySelector('img').src;
+            const title = card.querySelector('h3').innerText;
+            const desc = card.querySelector('p').innerText;
+            const galleryId = card.getAttribute('data-gallery');
+
+            // Set Basic Info
+            modalTitle.innerText = title;
+            modalDesc.innerText = desc;
+
+            // Check for Gallery
+            if (galleryId && productGalleries[galleryId]) {
+                currentImages = productGalleries[galleryId];
+                currentImageIndex = 0;
+
+                // Show Navigation
+                prevBtn.classList.add('show');
+                nextBtn.classList.add('show');
+
+                // Build Dots
+                dotsContainer.innerHTML = '';
+                currentImages.forEach((_, i) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'modal-dot';
+                    dot.addEventListener('click', () => showImage(i));
+                    dotsContainer.appendChild(dot);
+                });
+
+                // Show First Image
+                showImage(0);
+            } else {
+                // Fallback to Single Image
+                currentImages = [];
+                modalImg.src = img;
+                modalImg.style.opacity = '1';
+                prevBtn.classList.remove('show');
+                nextBtn.classList.remove('show');
+                dotsContainer.innerHTML = '';
+                const counter = document.getElementById('modal-counter');
+                if (counter) counter.innerText = '';
+            }
+
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+        });
+    });
+
+    // Navigation Events
+    if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showImage(currentImageIndex - 1);
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showImage(currentImageIndex + 1);
+        });
+    }
+
+    // Close Modal Function
+    window.closeModal = function () {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+
+    // Event Listeners for Close
+    if (modalCloseBtn) {
+        modalCloseBtn.addEventListener('click', closeModal);
+    }
+
+    // Close on click outside
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+            // Arrow Keys for Gallery
+            if (modal.classList.contains('active') && currentImages.length > 0) {
+                if (e.key === 'ArrowLeft') showImage(currentImageIndex - 1);
+                if (e.key === 'ArrowRight') showImage(currentImageIndex + 1);
+            }
+        });
+    }
+
+    // --- ScrollSpy: Update Active Link on Scroll ---
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= (sectionTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('href').includes(current)) {
+                item.classList.add('active');
+            }
+        });
+    });
+
+    // --- Reveal Sections on Scroll ---
+    const revealSections = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    revealSections.forEach(section => revealObserver.observe(section));
+
+});
+
+// --- Contact Form Logic ---
+window.handleFormSubmit = function (e) {
+    e.preventDefault();
+
+    const btn = document.querySelector('.btn-glow[type="submit"]');
+    const btnText = document.getElementById('btn-text');
+    const statusDiv = document.getElementById('form-status');
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const message = document.getElementById('message').value;
+
+    // Loading State
+    const originalText = btnText.innerText;
+    btnText.innerText = 'جاري الإرسال...';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+
+    // WhatsApp Logic
+    const phoneNumber = "201029022006"; // Your WhatsApp number
+    const text = `السلام عليكم،
+الأسم: ${name}
+الهاتف: ${phone}
+الرسالة: ${message}`;
+
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+
+    // Open in new tab
+    window.open(whatsappUrl, '_blank');
+
+    // Success State
+    statusDiv.className = 'form-status success';
+    statusDiv.innerText = '✅ تم توجيهك لبرنامج الواتساب بنجاح!';
+
+    // Reset form
+    setTimeout(() => {
+        document.getElementById('contact-form').reset();
+        btnText.innerText = originalText;
+        btn.style.opacity = '1';
+        btn.disabled = false;
+        statusDiv.innerText = '';
+    }, 3000);
+}
+
+
