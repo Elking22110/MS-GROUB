@@ -18,6 +18,10 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 body {
@@ -27,9 +31,9 @@ body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    /* المنع الوحيد للسكرول الأفقي هنا */
-    position: relative;
     width: 100%;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
 }
 
 /* Selection Color */
