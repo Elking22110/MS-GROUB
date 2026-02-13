@@ -18,10 +18,9 @@
 
 html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
-    width: 100%;
-    margin: 0;
-    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    /* قفل السكرول هنا تماماً */
 }
 
 body {
@@ -30,10 +29,15 @@ body {
     color: #fff;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
     width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    /* السكرول الوحيد مسموح به هنا */
+    overflow-x: hidden;
     position: relative;
     -webkit-font-smoothing: antialiased;
+    -webkit-overflow-scrolling: touch;
+    /* سلاسة السكرول على الآيفون */
 }
 
 /* Selection Color */
