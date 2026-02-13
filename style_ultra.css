@@ -1504,6 +1504,26 @@ html[dir="ltr"] .contact-info-panel {
     }
 }
 
+/* Tablet and Desktop Grid Optimization for 7 Sections */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .grid-3d {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 columns on tablets for better balance with 7 items */
+    }
+}
+
+@media (min-width: 1201px) {
+    .grid-3d {
+        grid-template-columns: repeat(3, 1fr);
+        /* 3 columns on large screens */
+    }
+
+    /* Center the 7th item in the middle column for aesthetic balance */
+    .grid-3d .card-3d:nth-child(7) {
+        grid-column: 2;
+    }
+}
+
 /* --- Mobile Responsiveness (Updated) --- */
 @media (max-width: 768px) {
 
@@ -1662,6 +1682,25 @@ html[dir="ltr"] .contact-info-panel {
 
     .footer-item i {
         margin: 0 auto;
+    }
+
+    /* Modal Gallery Mobile Optimization */
+    #modal-img {
+        max-height: 50vh;
+    }
+
+    .modal-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+
+    .modal-nav.prev {
+        left: 5px;
+    }
+
+    .modal-nav.next {
+        right: 5px;
     }
 }
 

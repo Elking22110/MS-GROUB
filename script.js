@@ -329,22 +329,88 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Product Gallery Data
     const productGalleries = {
-        'vacuum': [
-            'assets/فاكيوم.jpeg',
-            'assets/فاكيوم (2).jpeg'
-        ],
-        'nylon': [
-            'assets/نايلون.jpeg',
-            'assets/نايلون (2).jpeg',
-            'assets/نايلون (3).jpeg'
-        ],
-        'lamination': [
-            'assets/الامنيشن.jpeg',
-            'assets/الامنيشن (2).jpeg',
-            'assets/الامنيشن (3).jpeg'
+        'design': [
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.15 PM..........jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.15 PM.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.15 PM3..........5.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.16 PM.2220.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.16 PM.22223.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.17 PM.3.22.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.17 PM.36..jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.17 PM.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.17 PM0222222222223.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.17 PM22222222222.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.17 PM3332..jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.17 PM5555555552.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.17 PM66204.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.18 255555555.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.18 PM555555.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.19 PM50.jpeg',
+            'assets/new_sections/ديزاين/WhatsApp Image 2026-02-02 at 12.05.19 PM5555551.jpeg'
         ],
         'fabric': [
-            'assets/قماش.jpeg'
+            'assets/new_sections/قماش/WhatsApp Image 2026-01-22 at 4.57.06 PM.jpeg',
+            'assets/new_sections/قماش/WhatsApp Image 2026-02-02 at 11.55.34 AM0.jpeg',
+            'assets/new_sections/قماش/WhatsApp Image 2026-02-02 at 11.55.34 AM000.jpeg',
+            'assets/new_sections/قماش/WhatsApp Image 2026-02-02 at 11.55.34 AM00055.jpeg',
+            'assets/new_sections/قماش/WhatsApp Image 2026-02-02 at 11.55.34 AM012.jpeg',
+            'assets/new_sections/قماش/WhatsApp Image 2026-02-02 at 11.55.35 AM222222222222.jpeg',
+            'assets/new_sections/قماش/WhatsApp Image 2026-02-02 at 11.55.35 AM222222222222222222222.jpeg',
+            'assets/new_sections/قماش/WhatsApp Image 2026-02-02 at 11.55.35 AM5555555.jpeg',
+            'assets/new_sections/قماش/WhatsApp Image 2026-02-02 at 11.55.35 AM55555555.jpeg'
+        ],
+        'lamination': [
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.32 01.jpeg',
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.32 PM.jpeg',
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.32 PM014.jpeg',
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.32 PM014000.jpeg',
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.32 PM25.jpeg',
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.33 PM........2.jpeg',
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.33 PM0000014.jpeg',
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.33 PM00001.jpeg',
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.33 PM0001.jpeg',
+            'assets/new_sections/لامينيشن/WhatsApp Image 2026-02-02 at 12.01.33 PM22224.jpeg'
+        ],
+        'nylon_kidney': [
+            'assets/new_sections/نايلون كلوة/00000000.jpeg',
+            'assets/new_sections/نايلون كلوة/666666666666.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.24 AM02.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.25 AM.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.25 AM000.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.25 AM00065.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.25 AM02.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.25 AM2.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.25 AM3.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.25 AM9.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.26 AM.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.26 AM000.jpeg',
+            'assets/new_sections/نايلون كلوة/WhatsApp Image 2026-02-02 at 11.22.26 AM0000.jpeg'
+        ],
+        'nylon_external': [
+            'assets/new_sections/نايلون يد خارجي/WhatsApp Image 2026-02-02 at 11.39.32 AM325.jpeg',
+            'assets/new_sections/نايلون يد خارجي/WhatsApp Image 2026-02-02 at 11.39.33 AM.jpeg',
+            'assets/new_sections/نايلون يد خارجي/WhatsApp Image 2026-02-02 at 11.39.33 AM023.jpeg',
+            'assets/new_sections/نايلون يد خارجي/WhatsApp Image 2026-02-02 at 11.39.33 AM2.jpeg',
+            'assets/new_sections/نايلون يد خارجي/WhatsApp Image 2026-02-02 at 11.39.33 AM20.jpeg',
+            'assets/new_sections/نايلون يد خارجي/WhatsApp Image 2026-02-02 at 11.39.33 AM255.jpeg',
+            'assets/new_sections/نايلون يد خارجي/WhatsApp Image 2026-02-02 at 11.39.33 AM63.jpeg',
+            'assets/new_sections/نايلون يد خارجي/WhatsApp Image 2026-02-02 at 11.39.33 AM98.jpeg'
+        ],
+        'high_carrier': [
+            'assets/new_sections/هاي حمالة/WhatsApp Image 2026-02-02 at 11.48.12 AM (1).jpeg',
+            'assets/new_sections/هاي حمالة/WhatsApp Image 2026-02-02 at 11.48.12 AM.jpeg',
+            'assets/new_sections/هاي حمالة/WhatsApp Image 2026-02-02 at 11.48.12 AM2.jpeg',
+            'assets/new_sections/هاي حمالة/WhatsApp Image 2026-02-02 at 11.48.12 AM3.jpeg',
+            'assets/new_sections/هاي حمالة/WhatsApp Image 2026-02-02 at 11.48.35 3.jpeg',
+            'assets/new_sections/هاي حمالة/WhatsApp Image 2026-02-02 at 11.48.35 AM02.jpeg',
+            'assets/new_sections/هاي حمالة/WhatsApp Image 2026-02-02 at 11.48.35 AM56.jpeg'
+        ],
+        'high_kidney': [
+            'assets/new_sections/هاي كلوة/WhatsApp Image 2026-02-02 at 11.53.23 AM.jpeg',
+            'assets/new_sections/هاي كلوة/WhatsApp Image 2026-02-02 at 11.53.23 AM002.jpeg',
+            'assets/new_sections/هاي كلوة/WhatsApp Image 2026-02-02 at 11.53.23 AM02.jpeg',
+            'assets/new_sections/هاي كلوة/WhatsApp Image 2026-02-02 at 11.53.23 AM022.jpeg',
+            'assets/new_sections/هاي كلوة/WhatsApp Image 2026-02-02 at 11.53.23 AM586.jpeg'
         ]
     };
 
