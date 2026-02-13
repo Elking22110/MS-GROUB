@@ -153,13 +153,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Apply effects based on section
         if (current === 'services' || current === 'products') {
             fixedBg.style.filter = 'brightness(0.3) blur(2px) hue-rotate(45deg)'; // Shift color for variety
-            fixedBg.style.transform = 'scale(1.1)'; // Slow zoom effect
         } else if (current === 'clients') {
             fixedBg.style.filter = 'brightness(0.2) hue-rotate(90deg)';
         } else {
             // Default Hero state
             fixedBg.style.filter = 'brightness(0.6) blur(0px) hue-rotate(0deg)';
-            fixedBg.style.transform = 'scale(1)';
         }
     });
     // --- Language Translation Logic ---
@@ -175,14 +173,20 @@ document.addEventListener('DOMContentLoaded', () => {
             hero_desc: "نقدم أفخم حلول التغليف والطباعة بأحدث التكنولوجيا لتعزيز علامتك التجارية، مع جودة عالمية وتصاميم مبتكرة.",
             hero_cta: "تصفح منتجاتنا",
             products_title: "منتجاتنا المميزة",
-            prod_1_title: "شنط بلاستيك مطبوعة (هاي / نايلون)",
-            prod_1_desc: "شنط بلاستيك هاي ونايلون فائقة الجودة. نقدم خدمات طباعة شنط بأعلى دقة لتبرز علامتك التجارية.",
-            prod_2_title: "شنط وأكياس فاكيوم",
-            prod_2_desc: "حلول تغليف متطورة (شنط فاكيوم) لحفظ الأطعمة طازجة لأطول فترة ممكنة.",
-            prod_3_title: "رولات صناعية",
-            prod_3_desc: "خامات بيور ومعالجة لتناسب خطوط الإنتاج والمصانع الكبرى.",
-            prod_4_title: "شنط قماش مطبوعة",
-            prod_4_desc: "شنط قماش فاخرة (Non-woven) مطبوعة بهوية علامتك التجارية.",
+            prod_1_title: "ديزاين",
+            prod_1_desc: "تصميمات إبداعية وحلول طباعة مبتكرة لعلامتك التجارية.",
+            prod_2_title: "شنط قماش مطبوعة",
+            prod_2_desc: "شنط قماش فاخرة (Non-woven) مطبوعة بهوية علامتك التجارية.",
+            prod_3_title: "لامينيشن",
+            prod_3_desc: "خامات لامينيشن بأعلى جودة لحماية وتغليف منتجاتك.",
+            prod_4_title: "نايلون كلوة",
+            prod_4_desc: "شنط نايلون كلوة عالية الجودة ومتينة للاستخدام اليومي.",
+            prod_5_title: "نايلون يد خارجي",
+            prod_5_desc: "شنط نايلون بيد خارجية قوية ومريحة للحمل.",
+            prod_6_title: "هاي حمالة",
+            prod_6_desc: "شنط هاي بحمالة قوية، مثالية للأوزان الكبيرة.",
+            prod_7_title: "هاي كلوة",
+            prod_7_desc: "شنط هاي كلوة فائقة التحمل للاستخدامات الثقيلة.",
             about_title: "من نحن؟",
             about_p1_start: "نحن",
             about_p1_end: "، الصرح الصناعي الرائد في عالم التغليف. نمتلك أحدث خطوط الإنتاج العالمية لضمان جودة لا تقبل المنافسة.",
@@ -214,14 +218,20 @@ document.addEventListener('DOMContentLoaded', () => {
             hero_desc: "We provide premium packaging and printing solutions with the latest technology to enhance your brand, with world-class quality and innovative designs.",
             hero_cta: "Browse Products",
             products_title: "Our Premium Products",
-            prod_1_title: "Printed Plastic Bags (Hi / Nylon)",
-            prod_1_desc: "Premium quality Hi and Nylon plastic bags printed with high precision, with external handle detailing.",
-            prod_2_title: "Vacuum Bags",
-            prod_2_desc: "Advanced packaging solutions to keep food fresh for the longest possible time.",
-            prod_3_title: "Industrial Rolls",
-            prod_3_desc: "Pure and treated materials to suit major production lines and factories.",
-            prod_4_title: "Printed Fabric Bags",
-            prod_4_desc: "Luxury (Non-woven) fabric bags printed with your brand identity.",
+            prod_1_title: "Design",
+            prod_1_desc: "Creative designs and innovative printing solutions for your brand.",
+            prod_2_title: "Printed Fabric Bags",
+            prod_2_desc: "Luxury (Non-woven) fabric bags printed with your brand identity.",
+            prod_3_title: "Lamination",
+            prod_3_desc: "Highest quality lamination materials to protect and package your products.",
+            prod_4_title: "Nylon Kidney",
+            prod_4_desc: "High-quality and durable nylon kidney bags for daily use.",
+            prod_5_title: "Nylon External Handle",
+            prod_5_desc: "Nylon bags with strong and comfortable external handles.",
+            prod_6_title: "High Carrier",
+            prod_6_desc: "Strong high-carrier bags, ideal for heavy weights.",
+            prod_7_title: "High Kidney",
+            prod_7_desc: "Ultra-durable high kidney bags for heavy-duty use.",
             about_title: "Who Are We?",
             about_p1_start: "We are",
             about_p1_end: ", the leading industrial monument in the world of packaging. We own the latest international production lines to ensure unbeatable quality.",
