@@ -16,26 +16,30 @@
     font-family: 'Changa', sans-serif;
 }
 
-html {
-    scroll-behavior: smooth;
+html,
+body {
     margin: 0;
     padding: 0;
     width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+html {
+    scroll-behavior: smooth;
+    height: -webkit-fill-available;
+    /* Fix for mobile browser toolbars */
 }
 
 body {
     background: var(--dark);
     font-family: var(--font-main);
     color: #fff;
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    overflow-x: hidden;
-    /* منع السكرول الأفقي هنا فقط */
-    position: relative;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
     -webkit-font-smoothing: antialiased;
-    -webkit-overflow-scrolling: touch;
-    /* سلاسة السكرول على الآيفون */
+    line-height: 1.5;
 }
 
 /* Selection Color */
