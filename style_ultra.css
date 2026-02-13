@@ -241,25 +241,23 @@ html {
     font-weight: 700;
     line-height: 1.6;
     text-shadow:
-        0 1px 0 #ccc,
-        0 2px 0 #bebebe,
-        0 0 15px #ffffff,
-        0 0 25px rgba(255, 255, 255, 0.6),
-        0 5px 15px rgba(0, 0, 0, 0.3);
+        0 2px 4px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(255, 255, 255, 0.3),
+        0 0 30px rgba(14, 165, 233, 0.2);
     opacity: 1 !important;
+    letter-spacing: 0.5px;
 }
 
 .hero-slogan {
-    color: #ffffff !important;
-    font-weight: 800;
-    text-shadow:
-        0 1px 0 #ccc,
-        0 2px 0 #bebebe,
-        0 0 15px #ffffff,
-        0 0 30px rgba(255, 255, 255, 0.7),
-        0 5px 15px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 50%, #0ea5e9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
     margin-top: 40px;
     margin-bottom: 20px;
+    filter: drop-shadow(0 2px 8px rgba(14, 165, 233, 0.4)) drop-shadow(0 0 25px rgba(59, 130, 246, 0.3));
+    letter-spacing: 1px;
 }
 
 .hero-visual {
@@ -291,16 +289,24 @@ html {
 .hero-title {
     font-size: 4.5rem;
     font-weight: 900;
-    color: #ffffff;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     line-height: 1.1;
     margin-bottom: 20px;
-    text-shadow:
-        0 1px 0 #ccc,
-        0 2px 0 #c9c9c9,
-        0 3px 0 #bbb,
-        0 4px 0 #b9b9b9,
-        0 0 20px rgba(255, 255, 255, 0.5),
-        0 5px 15px rgba(0, 0, 0, 0.3);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+    }
+
+    to {
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.4));
+    }
 }
 
 .hero-logo-small {
