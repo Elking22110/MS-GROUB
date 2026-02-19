@@ -205,7 +205,9 @@ document.addEventListener('DOMContentLoaded', () => {
             clients_title: "بعض عملائنا",
             footer_sales: "المبيعات",
             footer_support: "الشكاوي",
-            footer_address: "باسوس، الطريق الدائري"
+            footer_address: "باسوس، الطريق الدائري",
+            prod_8_title: "رولات",
+            prod_8_desc: "رولات صناعية وتغليف مرن بأعلى معايير الجودة."
         },
         en: {
             nav_home: "Home",
@@ -250,7 +252,9 @@ document.addEventListener('DOMContentLoaded', () => {
             clients_title: "Some of Our Clients",
             footer_sales: "Sales",
             footer_support: "Complaints",
-            footer_address: "Basos, Ring Road"
+            footer_address: "Basos, Ring Road",
+            prod_8_title: "Rolls",
+            prod_8_desc: "Industrial rolls and flexible packaging with the highest quality standards."
         }
     };
 
@@ -421,6 +425,9 @@ document.addEventListener('DOMContentLoaded', () => {
             'assets/new_sections/هاي كلوة/WhatsApp Image 2026-02-02 at 11.53.23 AM02.jpeg',
             'assets/new_sections/هاي كلوة/WhatsApp Image 2026-02-02 at 11.53.23 AM022.jpeg',
             'assets/new_sections/هاي كلوة/WhatsApp Image 2026-02-02 at 11.53.23 AM586.jpeg'
+        ],
+        'rolls': [
+            'https://res.cloudinary.com/dfxh95yzm/image/upload/v1771514495/%D8%B1%D9%88%D9%84%D8%A7%D8%AA_dibzxq.jpg'
         ]
     };
 
