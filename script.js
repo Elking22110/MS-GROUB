@@ -427,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'assets/new_sections/هاي كلوة/WhatsApp Image 2026-02-02 at 11.53.23 AM586.jpeg'
         ],
         'rolls': [
-            'https://res.cloudinary.com/dfxh95yzm/image/upload/v1771514495/%D8%B1%D9%88%D9%84%D8%A7%D8%AA_dibzxq.jpg'
+            'https://res.cloudinary.com/dfxh95yzm/image/upload/f_auto,q_auto/v1771514495/%D8%B1%D9%88%D9%84%D8%A7%D8%AA_dibzxq.jpg'
         ]
     };
 
@@ -592,6 +592,76 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.15 });
 
     revealSections.forEach(section => revealObserver.observe(section));
+
+    // --- Premium Enhancements: Glimmer, Zoom, Back to Top ---
+
+    // 1. Interactive Glimmer Effect for Cards
+    document.querySelectorAll('.card-3d').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--mouse-x', `${x}%`);
+            card.style.setProperty('--mouse-y', `${y}%`);
+        });
+    });
+
+    // 2. Back to Top Logic
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // 3. Magic Zoom inside Modal (Click to Toggle)
+    const modalImageWrapper = document.querySelector('.modal-image-wrapper');
+    if (modalImageWrapper && modalImg) {
+        modalImg.addEventListener('click', (e) => {
+            if (window.innerWidth < 769) return;
+            modalImageWrapper.classList.toggle('zoomed');
+
+            if (modalImageWrapper.classList.contains('zoomed')) {
+                const rect = modalImg.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                modalImg.style.transformOrigin = `${x}% ${y}%`;
+            } else {
+                modalImg.style.transformOrigin = 'center';
+            }
+        });
+
+        modalImg.addEventListener('mousemove', (e) => {
+            if (!modalImageWrapper.classList.contains('zoomed')) return;
+            const rect = modalImg.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            modalImg.style.transformOrigin = `${x}% ${y}%`;
+        });
+
+        // Reset zoom function
+        const resetZoom = () => {
+            if (modalImageWrapper) modalImageWrapper.classList.remove('zoomed');
+            if (modalImg) {
+                modalImg.style.transformOrigin = 'center';
+                modalImg.style.transform = '';
+            }
+        };
+
+        // Attach reset to modal closing and navigation
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', resetZoom);
+        if (modalOverlay) modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) resetZoom(); });
+        if (prevBtn) prevBtn.addEventListener('click', resetZoom);
+        if (nextBtn) nextBtn.addEventListener('click', resetZoom);
+    }
 
 });
 
