@@ -1601,6 +1601,34 @@ html[dir="rtl"] .back-to-top {
 }
 
 /* =========================================
+   Eagle Flight Animation
+========================================= */
+
+.flying-eagle {
+    display: none;
+    position: fixed;
+    width: 160px;
+    height: auto;
+    z-index: 10000;
+    pointer-events: none;
+    filter: drop-shadow(0 0 12px rgba(14, 165, 233, 0.7));
+}
+
+@keyframes wingFlap {
+    0% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleX(1.05) scaleY(0.8);
+    }
+
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+/* =========================================
    Order Now Creative Heading Styles
 ========================================= */
 

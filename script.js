@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Animate Logo
             introLogo.style.transform = `translate(${logoMoveX}px, ${logoMoveY}px)`;
 
+
             // --- Phase 2: Text Deploy (Once Logo Arrives) ---
             setTimeout(() => {
                 // Swap Logos immediately as we are "there"
@@ -89,6 +90,75 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
             }, 600); // Wait for flight (even earlier overlap)
+
+            // --- Eagle Flight (fires after loader + logo settle) ---
+            setTimeout(() => {
+                const eagle = document.getElementById('flying-eagle');
+                const headerLogo = document.querySelector('.logo-container');
+                if (!eagle || !headerLogo) return;
+
+                // Kill ALL inherited CSS to avoid conflicts
+                eagle.removeAttribute('class');
+                eagle.style.cssText = '';
+
+                const headerRect = headerLogo.getBoundingClientRect();
+                const endX = headerRect.left + headerRect.width / 2;
+                const endY = headerRect.top + headerRect.height / 2;
+
+                // Start center-screen, clear below the header
+                const startX = window.innerWidth / 2;
+                const startY = window.innerHeight * 0.55;
+
+                // Set initial state via inline style
+                eagle.style.cssText = `
+                    display: block;
+                    position: fixed;
+                    width: 160px;
+                    height: auto;
+                    z-index: 10000;
+                    pointer-events: none;
+                    left: ${startX}px;
+                    top: ${startY}px;
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                    filter: drop-shadow(0 0 12px rgba(14,165,233,0.8));
+                    transition: none;
+                `;
+
+                const DURATION = 2000;
+                let t0 = null;
+
+                function fly(ts) {
+                    if (!t0) t0 = ts;
+                    const p = Math.min((ts - t0) / DURATION, 1);
+                    const ease = 1 - Math.pow(1 - p, 3); // easeOutCubic
+
+                    // Recalculate target constantly since the logo is still CSS-transitioning
+                    // into its final place at the top navbar.
+                    const currentTargetRect = headerLogo.getBoundingClientRect();
+                    // Offset to land exactly on the 'M' in MS GROUP (left-ish and slightly up)
+                    const endX = currentTargetRect.left + 20;
+                    const endY = currentTargetRect.top - 10;
+
+                    const x = startX + (endX - startX) * ease;
+                    const y = startY + (endY - startY) * ease;
+                    const sc = 1 - p * 0.7;     // 1 → 0.3
+                    const fl = 1 + 0.15 * Math.sin(p * Math.PI * 16); // wing flap
+
+                    // No fade out! Stays at opacity 1
+                    const op = 1;
+
+                    eagle.style.left = x + 'px';
+                    eagle.style.top = y + 'px';
+                    eagle.style.transform = `translate(-50%,-50%) scale(${sc}) scaleX(${fl})`;
+                    eagle.style.opacity = op;
+
+                    if (p < 1) requestAnimationFrame(fly);
+                    // Else: do nothing, leave it right there permanently!
+                }
+
+                requestAnimationFrame(fly);
+            }, 1400);
         }
     }, 2000);
 
