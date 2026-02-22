@@ -159,7 +159,10 @@ body {
 }
 
 .logo-container {
-    color: var(--brand-red);
+    background: linear-gradient(90deg, var(--primary), #3b82f6);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 20px;
     text-decoration: none;
     display: inline-flex !important;
     align-items: center;
@@ -167,15 +170,19 @@ body {
     transition: 0.3s;
     direction: ltr !important;
     unicode-bidi: isolate;
+    font-weight: 800;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
 }
 
 #logo-letter-m {
-    color: var(--brand-red);
+    color: white;
     display: inline-block;
 }
 
 .logo-container:hover {
-    color: var(--primary);
+    transform: scale(1.05);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
 }
 
 /* Hero */
@@ -1588,40 +1595,53 @@ html[dir="rtl"] .back-to-top {
     box-shadow: 0 10px 20px rgba(14, 165, 233, 0.4);
 }
 
-/* Eagle Mascot Enhancement */
-.eagle-container {
-    animation: eagleFloat 3s infinite ease-in-out;
-}
-
-@keyframes eagleFloat {
-
-    0%,
-    100% {
-        transform: translateY(0) rotate(0);
-    }
-
-    50% {
-        transform: translateY(-15px) rotate(2deg);
-    }
-}
-
-.eagle-flash {
-    animation: eagleGlow 2s infinite alternate;
-}
-
-@keyframes eagleGlow {
-    from {
-        filter: drop-shadow(0 0 5px var(--brand-red));
-    }
-
-    to {
-        filter: drop-shadow(0 0 20px var(--brand-red));
-    }
-}
-
 .w-full {
     width: 100%;
     justify-content: center;
+}
+
+/* =========================================
+   Order Now Creative Heading Styles
+========================================= */
+
+.order-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+    display: inline-block;
+}
+
+.discount-badge {
+    background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+    color: white !important;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 0.6em;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+    animation: badgePulse 2s infinite alternate;
+    margin: 0 10px;
+    text-shadow: none;
+    -webkit-text-fill-color: white;
+}
+
+@keyframes badgePulse {
+    from {
+        transform: scale(1) translateY(-5px);
+        /* Slightly raised to align better due to smaller font */
+        filter: brightness(1);
+    }
+
+    to {
+        transform: scale(1.08) translateY(-5px);
+        filter: brightness(1.1);
+        box-shadow: 0 10px 25px rgba(255, 65, 108, 0.6);
+    }
 }
 
 /* Info Side */

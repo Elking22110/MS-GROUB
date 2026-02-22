@@ -207,7 +207,10 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_support: "الشكاوي",
             footer_address: "باسوس، الطريق الدائري",
             prod_8_title: "رولات",
-            prod_8_desc: "رولات صناعية وتغليف مرن بأعلى معايير الجودة."
+            prod_8_desc: "رولات صناعية وتغليف مرن بأعلى معايير الجودة.",
+            contact_section_title: `<span class="order-gradient">اطلب دلوقت من هنا</span> <span class="discount-badge">واستفاد بخصم 15% 🚀</span>`,
+            contact_section_desc: "نحن هنا بانتظار طلبك أو استفسارك. أرسل لنا وسنقوم بالرد عليك في أقرب وقت.",
+            contact_name_label: "اسم نشاطك التجاري"
         },
         en: {
             nav_home: "Home",
@@ -254,7 +257,10 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_support: "Complaints",
             footer_address: "Basos, Ring Road",
             prod_8_title: "Rolls",
-            prod_8_desc: "Industrial rolls and flexible packaging with the highest quality standards."
+            prod_8_desc: "Industrial rolls and flexible packaging with the highest quality standards.",
+            contact_section_title: `<span class="order-gradient">Order Now Here</span> <span class="discount-badge">And Get 15% Off 🚀</span>`,
+            contact_section_desc: "We are waiting for your order or inquiry. Send us a message and we will respond ASAP.",
+            contact_name_label: "Business Name"
         }
     };
 
@@ -685,7 +691,7 @@ window.handleFormSubmit = function (e) {
     // WhatsApp Logic
     const phoneNumber = "201029022006"; // Your WhatsApp number
     const text = `السلام عليكم،
-الأسم: ${name}
+اسم النشاط التجاري: ${name}
 الهاتف: ${phone}
 الرسالة: ${message}`;
 

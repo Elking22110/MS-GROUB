@@ -80,11 +80,7 @@
         </div>
     </div>
 
-    <!-- Eagle Mascot -->
-    <div class="eagle-container"
-        style="position: fixed; top: 100px; right: -50px; z-index: 1000; pointer-events: none; opacity: 0.6;">
-        <img src="assets/eagle.webp" alt="Eagle Mascot" class="eagle-flash" style="width: 150px;">
-    </div>
+    <!-- Eagle Mascot Removed -->
 
     <!-- Dynamic Fixed Background -->
     <div class="fixed-bg" id="dynamic-bg"></div>
@@ -383,9 +379,9 @@
     <section id="contact" class="section-padding contact-section reveal">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <h2 data-i18n="nav_contact" class="mb-30">تواصل معنا</h2>
-                <p class="text-muted-light text-center max-w-600 mx-auto">
-                    نحن هنا بانتظار استفساراتكم. أرسل لنا رسالة وسنقوم بالرد عليكم في أقرب وقت.
+                <h2 data-i18n="contact_section_title" class="mb-30">اطلب دلوقت من هنا واستفاد بخصم 15%</h2>
+                <p data-i18n="contact_section_desc" class="text-muted-light text-center max-w-600 mx-auto">
+                    نحن هنا بانتظار طلبك أو استفسارك. أرسل لنا وسنقوم بالرد عليك في أقرب وقت.
                 </p>
             </div>
 
@@ -394,7 +390,7 @@
                 <form id="contact-form" class="contact-form" onsubmit="handleFormSubmit(event)">
                     <div class="input-group">
                         <input type="text" id="name" required placeholder=" " class="input-field">
-                        <label for="name" class="input-label">الاسم بالكامل</label>
+                        <label for="name" class="input-label" data-i18n="contact_name_label">اسم نشاطك التجاري</label>
                     </div>
                     <div class="input-group">
                         <input type="tel" id="phone" required placeholder=" " class="input-field">
