@@ -81,7 +81,7 @@
     </div>
 
     <!-- Animated Eagle Mascot -->
-    <img src="assets/eagle.webp" alt="Flying Eagle" id="flying-eagle" class="flying-eagle">
+    <img src="assets/eagle.png" alt="Flying Eagle" id="flying-eagle" class="flying-eagle">
 
     <!-- Dynamic Fixed Background -->
     <div class="fixed-bg" id="dynamic-bg"></div>
@@ -106,7 +106,8 @@
             <li><a href="#products" class="nav-link" data-i18n="nav_products">منتجاتنا</a></li>
             <li><a href="#about" class="nav-link" data-i18n="nav_about">عن المصنع</a></li>
             <li><a href="#features" class="nav-link" data-i18n="nav_features">مميزاتنا</a></li>
-            <li><a href="#contact" class="btn-contact" data-i18n="nav_contact">تواصل معنا</a></li>
+            <li><button class="btn-contact" onclick="openContactModal()" data-i18n="nav_contact">تواصل معنا</button>
+            </li>
         </ul>
     </nav>
 
@@ -380,7 +381,7 @@
     <section id="contact" class="section-padding contact-section reveal">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <h2 data-i18n="contact_section_title" class="mb-30">اطلب دلوقت من هنا واستفاد بخصم 15%</h2>
+                <h2 data-i18n="contact_section_title" class="mb-30">اطلب دلوقتي من هنا واستفاد بخصم 15%</h2>
                 <p data-i18n="contact_section_desc" class="text-muted-light text-center max-w-600 mx-auto">
                     نحن هنا بانتظار طلبك أو استفسارك. أرسل لنا وسنقوم بالرد عليك في أقرب وقت.
                 </p>
@@ -408,71 +409,6 @@
                     <!-- Form Status Message -->
                     <div id="form-status" class="form-status"></div>
                 </form>
-
-                <!-- Contact Info / Footer -->
-                <footer class="contact-info-panel">
-                    <span class="footer-logo">MS GROUP</span>
-
-                    <div class="info-list">
-                        <div class="footer-item">
-                            <i class="fa-solid fa-phone"></i>
-                            <div>
-                                <div class="font-bold text-white" data-i18n="footer_sales">المبيعات</div>
-                                <div class="contact-links-group" dir="ltr">
-                                    <a href="tel:01029022006" class="contact-link">
-                                        <i class="fa-solid fa-phone"></i>
-                                        <span>0102 902 2006</span>
-                                    </a>
-                                    <a href="tel:01102364000" class="contact-link">
-                                        <i class="fa-solid fa-phone"></i>
-                                        <span>0110 236 4000</span>
-                                    </a>
-                                    <a href="tel:01031770517" class="contact-link">
-                                        <i class="fa-solid fa-phone"></i>
-                                        <span>0103 177 0517</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="footer-item">
-                            <i class="fa-solid fa-headset"></i>
-                            <div>
-                                <div class="font-bold text-white" data-i18n="footer_support">الشكاوي</div>
-                                <div class="contact-links-group" dir="ltr">
-                                    <a href="tel:01006707808" class="contact-link">
-                                        <i class="fa-solid fa-headset"></i>
-                                        <span class="text-accent">0100 670 7808</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="footer-item">
-                            <a href="https://www.google.com/maps/place/ms+group+plastic+factory/@30.1417007,31.2169991,17z/data=!4m6!3m5!1s0x145815ec4d56f3ef:0x8082d08604b10f64!8m2!3d30.141416!4d31.2166052!16s%2Fg%2F11kjqlmj8m?hl=en&entry=ttu&g_ep=EgoyMDI2MDExMy4wIKXMDSoASAFQAw%3D%3D"
-                                target="_blank" rel="noopener noreferrer" class="contact-link">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <span data-i18n="footer_address">باسوس - القناطر الخيرية - الطريق الدائري</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="footer-socials mt-20">
-                        <a href="https://www.facebook.com/share/16iNU7R1Co/?mibextid=wwXIfr" target="_blank"
-                            rel="noopener noreferrer" class="social-btn facebook" aria-label="Facebook"><i
-                                class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/ms.group.plasticfactory" target="_blank"
-                            rel="noopener noreferrer" class="social-btn instagram" aria-label="Instagram"><i
-                                class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.tiktok.com/@ms.groub?_r=1&_t=ZS-92TbezJt7dk" target="_blank"
-                            rel="noopener noreferrer" class="social-btn tiktok" aria-label="TikTok"><i
-                                class="fa-brands fa-tiktok"></i></a>
-                        <a href="https://wa.me/201029022006" target="_blank" rel="noopener noreferrer"
-                            class="social-btn whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                    </div>
-
-                    <div class="mt-20 opacity-50 text-sm text-center">
-                        &copy; 2024 MS GROUP. All Rights Reserved.
-                    </div>
-                </footer>
             </div>
         </div>
     </section>
@@ -500,6 +436,67 @@
                     <a href="#contact" class="btn-glow modal-btn" onclick="closeModal()">
                         <i class="fa-solid fa-comment-dots"></i> <span data-i18n="modal_inquire">اطلب عرض سعر</span>
                     </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal-overlay" aria-hidden="true">
+        <div class="contact-modal-content">
+            <button class="modal-close" aria-label="Close Contact Modal" onclick="closeContactModal()">&times;</button>
+            <div class="contact-modal-body">
+                <div class="contact-brand">MS GROUP</div>
+
+                <div class="contact-section-group">
+                    <div class="contact-category">
+                        <span class="category-title" data-i18n="footer_sales">المبيعات</span>
+                        <i class="fa-solid fa-phone contact-icon text-accent"></i>
+                    </div>
+                    <a href="tel:01029022006" class="contact-pill" dir="ltr">
+                        <i class="fa-solid fa-phone fill-icon"></i> 0102 902 2006
+                    </a>
+                    <a href="tel:01102364000" class="contact-pill" dir="ltr">
+                        <i class="fa-solid fa-phone fill-icon"></i> 0110 236 4000
+                    </a>
+                    <a href="tel:01031770517" class="contact-pill" dir="ltr">
+                        <i class="fa-solid fa-phone fill-icon"></i> 0103 177 0517
+                    </a>
+                </div>
+
+                <div class="contact-section-group">
+                    <div class="contact-category">
+                        <span class="category-title" data-i18n="footer_support">الشكاوي</span>
+                        <i class="fa-solid fa-headset contact-icon text-accent"></i>
+                    </div>
+                    <a href="tel:01006707808" class="contact-pill complaints-pill" dir="ltr">
+                        <i class="fa-solid fa-headset fill-icon"></i> 0100 670 7808
+                    </a>
+                </div>
+
+                <div class="contact-section-group location-group">
+                    <a href="https://www.google.com/maps/place/ms+group+plastic+factory/@30.1417007,31.2169991,17z/data=!4m6!3m5!1s0x145815ec4d56f3ef:0x8082d08604b10f64!8m2!3d30.141416!4d31.2166052!16s%2Fg%2F11kjqlmj8m?hl=en&entry=ttu&g_ep=EgoyMDI2MDExMy4wIKXMDSoASAFQAw%3D%3D"
+                        target="_blank" rel="noopener noreferrer" class="contact-pill map-pill">
+                        <span data-i18n="footer_address">باسوس - القناطر الخيرية - الطريق الدائري</span>
+                        <i class="fa-solid fa-location-dot fill-icon"></i>
+                    </a>
+                </div>
+
+                <div class="contact-socials">
+                    <a href="https://wa.me/201029022006" target="_blank" rel="noopener noreferrer"
+                        class="social-circle whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.tiktok.com/@ms.groub?_r=1&_t=ZS-92TbezJt7dk" target="_blank"
+                        rel="noopener noreferrer" class="social-circle tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/ms.group.plasticfactory" target="_blank"
+                        rel="noopener noreferrer" class="social-circle instagram"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/16iNU7R1Co/?mibextid=wwXIfr" target="_blank"
+                        rel="noopener noreferrer" class="social-circle facebook"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                </div>
+
+                <div class="contact-copyright">
+                    &copy; 2026 MS GROUP. All Rights Reserved.
                 </div>
             </div>
         </div>

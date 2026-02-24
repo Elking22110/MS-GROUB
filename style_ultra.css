@@ -1465,14 +1465,176 @@ html[dir="ltr"] .modal-text {
     border-radius: 30px;
     padding: 50px;
     flex-wrap: wrap;
+    justify-content: center;
+    /* Center the form now that info is gone */
+}
+
+/* --- Contact Modal Specific Styles --- */
+.contact-modal-content {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    /* Slimmer for mobile feel */
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(14, 165, 233, 0.1);
+    animation: modal-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    padding: 30px;
+    text-align: center;
+}
+
+.contact-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.contact-brand {
+    font-size: 2.2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.contact-section-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-category {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+}
+
+.contact-pill {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #e2e8f0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.contact-pill:hover {
+    background: rgba(14, 165, 233, 0.1);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.2);
+}
+
+.fill-icon {
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.complaints-pill .fill-icon {
+    color: #f97316;
+    /* Orange for complaints */
+}
+
+.complaints-pill {
+    border-color: rgba(249, 115, 22, 0.2);
+}
+
+.complaints-pill:hover {
+    background: rgba(249, 115, 22, 0.1);
+    border-color: #f97316;
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.2);
+}
+
+.map-pill .fill-icon {
+    color: var(--primary);
+}
+
+.contact-socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(30, 41, 59, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.social-circle:hover {
+    transform: translateY(-5px);
+}
+
+.social-circle.whatsapp:hover {
+    background: #25D366;
+    border-color: #25D366;
+}
+
+.social-circle.tiktok:hover {
+    background: #000000;
+    border-color: #ff0050;
+}
+
+.social-circle.instagram:hover {
+    background: #E1306C;
+    border-color: #E1306C;
+}
+
+.social-circle.facebook:hover {
+    background: #1877F2;
+    border-color: #1877F2;
+}
+
+.contact-copyright {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* Hide original contact info styles */
+.contact-info-panel,
+html[dir="ltr"] .contact-info-panel,
+.info-list,
+.footer-item,
+.contact-links-group,
+.contact-link {
+    display: none !important;
 }
 
 /* Form Side */
 .contact-form {
-    flex: 1.5;
+    width: 100%;
+    max-width: 700px;
+    /* Constrain width for better UX */
+    margin: 0 auto;
+    /* Center horizontally */
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 30px;
 }
 
 .input-group {
@@ -1635,8 +1797,8 @@ html[dir="rtl"] .back-to-top {
 .order-gradient {
     background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-weight: 900;
     display: inline-block;
 }

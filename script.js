@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 eagle.style.cssText = `
                     display: block;
                     position: fixed;
-                    width: 160px;
+                    width: 192px; /* Increased by 20% from 160px */
                     height: auto;
                     z-index: 10000;
                     pointer-events: none;
@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_address: "باسوس، الطريق الدائري",
             prod_8_title: "رولات",
             prod_8_desc: "رولات صناعية وتغليف مرن بأعلى معايير الجودة.",
-            contact_section_title: `<span class="order-gradient">اطلب دلوقت من هنا</span> <span class="discount-badge">واستفاد بخصم 15% 🚀</span>`,
+            contact_section_title: `<span class="order-gradient">اطلب دلوقتي من هنا</span> <span class="discount-badge">واستفاد بخصم 15% 🚀</span>`,
             contact_section_desc: "نحن هنا بانتظار طلبك أو استفسارك. أرسل لنا وسنقوم بالرد عليك في أقرب وقت.",
             contact_name_label: "اسم نشاطك التجاري"
         },
@@ -784,4 +784,40 @@ window.handleFormSubmit = function (e) {
     }, 3000);
 }
 
+// --- Contact Modal Logic ---
+window.openContactModal = function () {
+    const modal = document.getElementById('contact-modal');
+    if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling behind modal
+    }
+};
 
+window.closeContactModal = function () {
+    const modal = document.getElementById('contact-modal');
+    if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = ''; // Restore scrolling
+    }
+};
+
+// Global handlers for closing the Contact Modal
+document.addEventListener('DOMContentLoaded', () => {
+    const contactModal = document.getElementById('contact-modal');
+
+    // Close on clicking outside the modal content
+    if (contactModal) {
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                closeContactModal();
+            }
+        });
+    }
+
+    // Close on ESC key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeContactModal();
+        }
+    });
+});
