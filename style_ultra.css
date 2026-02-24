@@ -1495,6 +1495,7 @@ html[dir="ltr"] .modal-text {
     font-weight: 900;
     background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 10px;
     letter-spacing: 1px;
