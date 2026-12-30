@@ -1,9 +1,129 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-   <url>
-      <loc>https://msgroup-packaging.com/</loc>
-      <lastmod>2026-01-22</lastmod>
-      <changefreq>weekly</changefreq>
-      <priority>1.0</priority>
-   </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://msgroupplast.com/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/en/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/products/hdpe-die-cut-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/hdpe-die-cut-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/hdpe-die-cut-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/hdpe-die-cut-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/en/products/hdpe-die-cut-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/hdpe-die-cut-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/hdpe-die-cut-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/hdpe-die-cut-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/products/hdpe-t-shirt-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/hdpe-t-shirt-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/hdpe-t-shirt-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/hdpe-t-shirt-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/en/products/hdpe-t-shirt-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/hdpe-t-shirt-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/hdpe-t-shirt-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/hdpe-t-shirt-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/products/nylon-loop-handle-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/nylon-loop-handle-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/nylon-loop-handle-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/nylon-loop-handle-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/en/products/nylon-loop-handle-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/nylon-loop-handle-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/nylon-loop-handle-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/nylon-loop-handle-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/products/nylon-die-cut-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/nylon-die-cut-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/nylon-die-cut-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/nylon-die-cut-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/en/products/nylon-die-cut-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/nylon-die-cut-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/nylon-die-cut-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/nylon-die-cut-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/products/laminated-packaging/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/laminated-packaging/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/laminated-packaging/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/laminated-packaging/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/en/products/laminated-packaging/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/laminated-packaging/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/laminated-packaging/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/laminated-packaging/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/products/plastic-rolls/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/plastic-rolls/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/plastic-rolls/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/plastic-rolls/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/en/products/plastic-rolls/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/plastic-rolls/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/plastic-rolls/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/plastic-rolls/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/products/non-woven-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/non-woven-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/non-woven-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/non-woven-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/en/products/non-woven-bags/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/non-woven-bags/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/non-woven-bags/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/non-woven-bags/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/products/bag-design/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/bag-design/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/bag-design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/bag-design/"/>
+  </url>
+  <url>
+    <loc>https://msgroupplast.com/en/products/bag-design/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://msgroupplast.com/products/bag-design/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://msgroupplast.com/en/products/bag-design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://msgroupplast.com/products/bag-design/"/>
+  </url>
 </urlset>
