@@ -79,8 +79,9 @@ def business(L):
         "@type": ["LocalBusiness", "Organization"], "@id": SITE + "/#business", "name": "MS GROUP",
         "alternateName": ["MS GROUB", "إم إس جروب"], "url": SITE + "/", "logo": SITE + "/assets/img/logo-512.png",
         "image": SITE + "/assets/img/share.jpg", "description": L["home_desc"], "telephone": "+20" + SALES[0][0][1:],
-        "address": {"@type": "PostalAddress", "streetAddress": "الطريق الدائري، باسوس" if L is AR else "Ring Road, Basous",
-                    "addressLocality": "القناطر الخيرية" if L is AR else "El Qanater El Khayreya", "addressCountry": "EG"},
+        "address": {"@type": "PostalAddress", "streetAddress": "عزبة رستم، شارع عرفة الدسوقي، باسوس" if L is AR else "Ezbet Rostom, Arafa El Desouky St., Basous",
+                    "addressLocality": "القناطر الخيرية" if L is AR else "El Qanater El Khayreya",
+                    "addressRegion": "القليوبية" if L is AR else "Qalyubia", "postalCode": "13751", "addressCountry": "EG"},
         "geo": {"@type": "GeoCoordinates", "latitude": 30.141416, "longitude": 31.2166052}, "hasMap": MAP,
         "areaServed": {"@type": "Country", "name": "Egypt"},
         "contactPoint": [
